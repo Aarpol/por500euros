@@ -1,0 +1,19 @@
+# por500euros.com — configuración para hosting compartido (IONOS)
+#
+# Opción recomendada: apuntar el dominio a la carpeta /public.
+# Si el hosting no permite cambiar la carpeta de destino, este archivo
+# redirige las peticiones a /public y bloquea el acceso directo al código.
+
+Options -Indexes +FollowSymLinks
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Bloquear acceso directo a código, configuración y datos.
+    RewriteRule ^(?:app|database|storage|vendor)(?:/|$) - [F,L]
+    RewriteRule ^(?:\.env.*|\.git.*|composer\.(?:json|lock)|README\.md)$ - [F,L]
+
+    # Servir todo desde /public sin cambiar la URL.
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>

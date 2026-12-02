@@ -1,0 +1,9 @@
+# Entorno local: no subir credenciales reales al repositorio.
+.env
+.env.local
+storage/*.sqlite
+storage/*.sqlite-*
+storage/logs/*
+!storage/logs/.gitkeep
+public/uploads/*
+!public/uploads/.gitkeep
