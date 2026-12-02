@@ -398,3 +398,55 @@ button.chip:hover { border-color: var(--line-strong); }
     .topbar, .filters, .row-actions, .pager, .month-nav, .table-view summary { display: none !important; }
     body { background: #fff; }
 }
+
+/* ---------- Cuenta y sincronización ---------- */
+.account-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    min-height: 38px; padding: 0 14px 0 12px; border-radius: 999px;
+    border: 1px solid var(--line-strong); background: none; cursor: pointer; font-weight: 600;
+}
+.account-btn:hover { background: var(--paper-2); }
+.account-btn.signed-in { padding: 0 4px 0 12px; }
+.account-btn.signed-in .account-label { display: none; }
+.account-avatar {
+    display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+    background: var(--ink); color: var(--paper); font-size: 13px; font-weight: 700; overflow: hidden; flex: none;
+}
+.account-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.account-avatar-lg { width: 46px; height: 46px; font-size: 18px; }
+.who { display: flex; gap: 12px; align-items: center; }
+.small { font-size: 13px; }
+
+.sync-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex: none; }
+.sync-dot[data-sync='off'] { display: none; }
+.sync-dot[data-sync='ok'] { background: var(--good); }
+.sync-dot[data-sync='saving'] { background: var(--warn); animation: pulse 1s infinite alternate; }
+.sync-dot[data-sync='offline'] { background: transparent; box-shadow: inset 0 0 0 1.5px var(--muted); }
+.sync-dot[data-sync='error'] { background: var(--bad); }
+@keyframes pulse { to { opacity: .35; } }
+.sync-line { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+
+.providers { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+.btn-provider {
+    width: 100%; justify-content: flex-start; gap: 12px; min-height: 46px; padding: 0 18px;
+    border-color: var(--line-strong); background: var(--paper);
+}
+.btn-provider:hover { background: var(--paper-2); }
+.btn-provider:disabled { opacity: .5; cursor: not-allowed; }
+.btn-provider svg { width: 20px; height: 20px; flex: none; }
+
+.loading {
+    position: fixed; inset: 0; z-index: 90; display: none;
+    place-content: center; justify-items: center; gap: 14px;
+    background: var(--paper); color: var(--muted); font-weight: 500;
+}
+.is-loading .loading { display: grid; }
+.spinner {
+    width: 28px; height: 28px; border-radius: 50%;
+    border: 3px solid var(--line-strong); border-top-color: var(--accent);
+    animation: spin .8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (max-width: 760px) {
+    .account-btn:not(.signed-in) .account-label { font-size: 14px; }
+}

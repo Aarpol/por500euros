@@ -36,6 +36,11 @@
     </nav>
 
     <div class="topbar-actions">
+        <button class="account-btn" type="button" id="accountBtn" aria-haspopup="dialog">
+            <span class="sync-dot" data-sync="off" aria-hidden="true"></span>
+            <span class="account-avatar" hidden></span>
+            <span class="account-label">Entrar</span>
+        </button>
         <button class="icon-btn" type="button" id="themeToggle" aria-label="Cambiar tema claro u oscuro">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
         </button>
@@ -62,7 +67,7 @@
 
         <div class="empty-hero" data-bind="emptyHero" hidden>
             <h2>Empieza a llevar tus cuentas</h2>
-            <p>Apunta tu primer gasto o ingreso, o carga unos datos de ejemplo para ver cómo funciona. Todo se guarda en este navegador.</p>
+            <p>Apunta tu primer gasto o ingreso, o carga unos datos de ejemplo para ver cómo funciona. Sin cuenta se guarda en este navegador; si inicias sesión, en tu cuenta y en todos tus dispositivos.</p>
             <div class="row">
                 <button class="btn btn-accent" type="button" data-action="new-tx">Añadir movimiento</button>
                 <button class="btn btn-ghost" type="button" data-action="load-sample">Cargar datos de ejemplo</button>
@@ -187,8 +192,14 @@
         <div class="grid-2">
             <article class="card prose">
                 <h2>Dónde se guarda todo</h2>
-                <p>alcéntimo no tiene servidor: los movimientos se guardan en el almacenamiento local de <strong>este navegador</strong>. Nadie más los ve, pero si borras los datos del navegador o cambias de equipo se pierden.</p>
-                <p>Descarga una copia de vez en cuando y restáurala donde la necesites.</p>
+                <div class="prose" data-bind="storageLocal">
+                    <p>No has iniciado sesión: los movimientos se guardan solo en <strong>este navegador</strong>. Si borras sus datos o cambias de equipo se pierden.</p>
+                    <p><button class="btn btn-accent btn-sm" type="button" data-action="open-account">Iniciar sesión</button> para guardarlos en tu cuenta y tenerlos sincronizados en todos tus dispositivos.</p>
+                </div>
+                <div class="prose" data-bind="storageCloud" hidden>
+                    <p>Has iniciado sesión como <strong data-bind="cloudWho"></strong>. Cada cambio se guarda al momento en tu cuenta y aparece en tus otros dispositivos sin hacer nada.</p>
+                    <p>Sin conexión también puedes seguir apuntando: se sube en cuanto vuelva la red. La copia en .json sigue disponible si quieres un respaldo propio.</p>
+                </div>
                 <p class="muted" data-bind="storageInfo"></p>
             </article>
             <article class="card stack">
@@ -328,9 +339,54 @@
     </form>
 </dialog>
 
+<!-- ================= DIÁLOGO: CUENTA ================= -->
+<dialog class="modal modal-sm" id="authDialog" aria-labelledby="authTitle">
+    <div class="modal-body">
+        <header class="modal-head">
+            <h2 id="authTitle">Tu cuenta</h2>
+            <button class="icon-btn" type="button" data-action="close-account" aria-label="Cerrar">×</button>
+        </header>
+
+        <div class="stack" data-auth="out">
+            <p class="muted">Inicia sesión para guardar tus movimientos en tu cuenta y verlos actualizados al instante en el móvil, el portátil o donde entres.</p>
+            <div class="providers">
+                <button class="btn btn-provider" type="button" data-provider="google">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.7Z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3a7.2 7.2 0 0 1-10.8-3.8h-4v3.1A12 12 0 0 0 12 24Z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6h-4a12 12 0 0 0 0 10.8l4-3.1Z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1A7.2 7.2 0 0 1 12 4.8Z"/></svg>
+                    Continuar con Google
+                </button>
+                <button class="btn btn-provider" type="button" data-provider="microsoft">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#F25022" d="M1 1h10.5v10.5H1z"/><path fill="#7FBA00" d="M12.5 1H23v10.5H12.5z"/><path fill="#00A4EF" d="M1 12.5h10.5V23H1z"/><path fill="#FFB900" d="M12.5 12.5H23V23H12.5z"/></svg>
+                    Continuar con Microsoft
+                </button>
+                <button class="btn btn-provider" type="button" data-provider="github">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5Z"/></svg>
+                    Continuar con GitHub
+                </button>
+            </div>
+            <p class="err" data-bind="authError" role="alert"></p>
+            <p class="muted small" data-bind="authNote">Si ya tienes movimientos en este navegador, te preguntaremos si quieres subirlos a tu cuenta.</p>
+        </div>
+
+        <div class="stack" data-auth="in" hidden>
+            <div class="who">
+                <span class="account-avatar account-avatar-lg"></span>
+                <div>
+                    <strong data-bind="userName"></strong>
+                    <div class="muted small" data-bind="userEmail"></div>
+                </div>
+            </div>
+            <p class="sync-line"><span class="sync-dot" data-sync="ok" aria-hidden="true"></span><span data-bind="syncText">Sincronizado</span></p>
+            <button class="btn btn-ghost" type="button" data-action="sign-out">Cerrar sesión</button>
+            <p class="muted small">Al cerrar sesión se borra de este navegador la copia de tus datos. Seguirán en tu cuenta.</p>
+        </div>
+    </div>
+</dialog>
+
+<div class="loading" aria-live="polite"><span class="spinner" aria-hidden="true"></span>Cargando tu cuenta…</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
 
 <script src="assets/js/app.js" defer></script>
+<script src="assets/js/cloud.js" type="module"></script>
 </body>
 </html>

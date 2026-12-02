@@ -96,7 +96,13 @@
     const colorOf = (idx) => PALETTE[theme()][((idx % 8) + 8) % 8];
 
     // ----------------------------------------------------------------- state
-    let state = load();
+    // Si la última vez había sesión iniciada, no se pintan los datos locales:
+    // se espera a que cloud.js cargue los de la cuenta (evita ver datos ajenos un instante).
+    const SESSION_KEY = 'alcentimo:cloud';
+    const startsInCloud = (() => { try { return localStorage.getItem(SESSION_KEY) === '1'; } catch (e) { return false; } })();
+    let cloud = null; // adaptador de sincronización (cloud.js) cuando hay sesión
+    let state = startsInCloud ? freshState() : load();
+    if (startsInCloud) document.documentElement.classList.add('is-loading');
     const ui = {
         month: monthOf(today()),
         filters: { q: '', month: '', type: '', status: '', category: '' },
@@ -126,6 +132,7 @@
     }
 
     function save() {
+        if (cloud) { cloud.push(state); return; }
         try {
             localStorage.setItem(STORE_KEY, JSON.stringify(state));
         } catch (e) {
@@ -478,10 +485,12 @@
     // ---- Datos
     function renderSettings() {
         $('#currency').value = state.currency;
-        const bytes = new Blob([localStorage.getItem(STORE_KEY) || '']).size;
         const first = state.txs.reduce((m, t) => (!m || t.date < m ? t.date : m), '');
+        bind('storageLocal').hidden = !!cloud;
+        bind('storageCloud').hidden = !cloud;
+        if (cloud) bind('cloudWho').textContent = cloud.label();
         bind('storageInfo').textContent = state.txs.length
-            ? `${state.txs.length} movimientos y ${state.categories.length} categorías (${(bytes / 1024).toFixed(1)} KB), desde el ${dateLong(first)}.`
+            ? `${state.txs.length} movimientos y ${state.categories.length} categorías, desde el ${dateLong(first)}.`
             : 'Todavía no hay movimientos guardados.';
     }
 
@@ -553,8 +562,10 @@
             due: txForm.status.value === 'pending' ? txForm.due.value : '',
             notes: txForm.notes.value.trim(),
         };
-        if (ui.editingTx) {
-            Object.assign(state.txs.find((t) => t.id === ui.editingTx), data);
+        // Puede haberse borrado desde otro dispositivo mientras el diálogo estaba abierto.
+        const existing = ui.editingTx && state.txs.find((t) => t.id === ui.editingTx);
+        if (existing) {
+            Object.assign(existing, data);
             toast('Movimiento actualizado.');
         } else {
             state.txs.push({ id: uid(), createdAt: Date.now(), ...data });
@@ -632,7 +643,8 @@
         if (budget !== null && !(budget > 0)) { setError(catForm, 'budget', 'Escribe un importe válido o déjalo vacío.'); ok = false; }
         if (!ok) return;
         const data = { name, type, color: Number(catForm.color.value) || 0, budget };
-        if (ui.editingCat) Object.assign(catById(ui.editingCat), data);
+        const existingCat = ui.editingCat && catById(ui.editingCat);
+        if (existingCat) Object.assign(existingCat, data);
         else state.categories.push({ id: uid(), ...data });
         save();
         catDialog.close();
@@ -808,6 +820,13 @@
 
     // -------------------------------------------------------------- eventos
     document.addEventListener('click', (e) => {
+        // Si cloud.js no ha cargado (p. ej. abierto como file:// o error de red), avisar.
+        if (!window.alcentimoCloudLoaded && e.target.closest('#accountBtn, [data-action="open-account"]')) {
+            toast(location.protocol === 'file:'
+                ? 'Para iniciar sesión abre la web desde un servidor (http://), no como archivo.'
+                : 'No se ha podido cargar el inicio de sesión. Recarga la página.');
+            return;
+        }
         const act = e.target.closest('[data-action]');
         const row = e.target.closest('[data-tx]');
         const id = row?.dataset.tx;
@@ -886,11 +905,40 @@
 
     // Otra pestaña cambia los datos → recargar
     window.addEventListener('storage', (e) => {
-        if (e.key === STORE_KEY) { state = load(); fmtCache = {}; render(); }
+        if (e.key === STORE_KEY && !cloud && !startsInCloud) { state = load(); fmtCache = {}; render(); }
     });
 
     window.addEventListener('hashchange', () => { hideTip(); render(); $('#main').focus({ preventScroll: true }); });
 
     if (theme() === 'dark') $('meta[name="theme-color"]').content = '#12110e';
+    // ------------------------------------------------ puente con cloud.js
+    window.alcentimoApp = {
+        SESSION_KEY,
+        validate,
+        freshState,
+        toast,
+        /** Datos guardados en este navegador sin sesión (para subirlos a la cuenta). */
+        localState: load,
+        /** Activa la sincronización: a partir de aquí save() escribe en la nube. */
+        attachCloud(adapter) { cloud = adapter; },
+        /** Sustituye el estado por el de la nube. Devuelve el estado normalizado. */
+        setState(data) {
+            const v = validate(data);
+            if (!v) return null;
+            state = v;
+            fmtCache = {};
+            render();
+            return state;
+        },
+        /** Sin sesión: vuelve a los datos locales del navegador. */
+        detachCloud() {
+            const had = !!cloud || document.documentElement.classList.contains('is-loading');
+            cloud = null;
+            if (had) { state = load(); fmtCache = {}; render(); }
+        },
+        setLoading(on) { document.documentElement.classList.toggle('is-loading', !!on); },
+        rerender: () => render(),
+    };
+
     render();
 })();
