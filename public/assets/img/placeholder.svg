@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Imagen no disponible">
-  <rect width="800" height="1000" fill="#eae5da"/>
-  <g fill="none" stroke="#b9b0a0" stroke-width="2">
-    <circle cx="400" cy="455" r="92"/>
-    <path d="M340 455h120M400 395v120"/>
-  </g>
-  <text x="400" y="600" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="34" fill="#6f6a5e">por500euros</text>
-  <text x="400" y="638" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" letter-spacing="3" fill="#8d8577">IMAGEN NO DISPONIBLE</text>
-</svg>

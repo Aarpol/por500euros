@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>alcéntimo — Tus gastos y cobros, al céntimo</title>
+    <meta name="description" content="Apunta gastos y cobros en segundos, controla lo que tienes pendiente y mira a dónde va tu dinero cada mes. Gratis, sin registro y sin conectar tu banco.">
+    <meta name="theme-color" content="#F2EFE8" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#12110E" media="(prefers-color-scheme: dark)">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="alcéntimo">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:title" content="alcéntimo — Tus gastos y cobros, al céntimo">
+    <meta property="og:description" content="Gastos, cobros y pendientes en orden. Gratis, sin registro y sin conectar tu banco.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/css/app.css">
+    <script>
+        try {
+            var saved = localStorage.getItem('alcentimo-theme');
+            document.documentElement.dataset.theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            document.documentElement.classList.add('js');
+        } catch (e) {}
+    </script>
+</head>
+<body class="home">
+<a class="skip-link" href="#main">Saltar al contenido</a>
+
+<div class="announcement" aria-label="Lo esencial">
+    <div class="announcement__track">
+        <span>Gratis y sin anuncios</span><span aria-hidden="true">✳</span>
+        <span>Sin registro ni bancos conectados</span><span aria-hidden="true">✳</span>
+        <span>Tus datos se quedan en tu navegador</span><span aria-hidden="true">✳</span>
+        <span>Gratis y sin anuncios</span><span aria-hidden="true">✳</span>
+        <span>Sin registro ni bancos conectados</span><span aria-hidden="true">✳</span>
+        <span>Tus datos se quedan en tu navegador</span><span aria-hidden="true">✳</span>
+        <span>Gratis y sin anuncios</span><span aria-hidden="true">✳</span>
+        <span>Sin registro ni bancos conectados</span><span aria-hidden="true">✳</span>
+        <span>Tus datos se quedan en tu navegador</span><span aria-hidden="true">✳</span>
+        <span>Gratis y sin anuncios</span><span aria-hidden="true">✳</span>
+        <span>Sin registro ni bancos conectados</span><span aria-hidden="true">✳</span>
+        <span>Tus datos se quedan en tu navegador</span><span aria-hidden="true">✳</span>
+    </div>
+</div>
+
+<header class="site-header" id="site-header">
+    <div class="container site-header__inner">
+        <button type="button" class="icon-btn site-header__menu-btn" data-menu-open aria-label="Abrir menú" aria-controls="mobile-menu" aria-expanded="false">
+            <span data-icon="menu" data-size="24"></span>
+        </button>
+
+        <a class="brand" href="./" aria-label="alcéntimo, inicio">
+            <span class="brand__word">al<span class="brand__num">céntimo</span><span class="brand__euro">€</span></span>
+            <span class="brand__tag">tus gastos y cobros, en orden</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Navegación principal">
+            <a href="#funciones">Funciones</a>
+            <a href="#como-funciona">Cómo funciona</a>
+            <a href="#preguntas">Preguntas</a>
+        </nav>
+
+        <div class="site-header__actions">
+            <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Cambiar tema claro u oscuro">
+                <span class="theme-toggle__sun"><span data-icon="sun" data-size="21"></span></span>
+                <span class="theme-toggle__moon"><span data-icon="moon" data-size="21"></span></span>
+            </button>
+            <a class="cart-trigger" href="app.html">
+                <span class="cart-trigger__label">Abrir la app</span>
+                <span class="cart-trigger__count"><span data-icon="arrow-right" data-size="14"></span></span>
+            </a>
+        </div>
+    </div>
+</header>
+
+<main id="main" class="site-main">
+<section class="hero">
+    <div class="container hero__inner">
+        <div class="hero__copy">
+            <p class="eyebrow" data-reveal>Finanzas personales — sin complicaciones</p>
+            <h1 class="hero__title">
+                <span class="hero__line" data-reveal>Tu dinero,</span>
+                <span class="hero__line" data-reveal>en orden y</span>
+                <span class="hero__line hero__line--last" data-reveal><em>al céntimo</em><span class="hero__dot">.</span></span>
+            </h1>
+            <div class="hero__bottom">
+                <p class="hero__lede" data-reveal>Apunta cada gasto y cada cobro en segundos. Sabe qué te deben, qué debes y a dónde se va tu dinero cada mes. Sin registro, sin conectar el banco, sin anuncios.</p>
+                <div class="hero__actions" data-reveal>
+                    <a class="btn btn--ink" href="app.html">Empezar ahora <span data-icon="arrow-right" data-size="18"></span></a>
+                    <a class="link-arrow" href="#como-funciona">Cómo funciona <span data-icon="arrow-up-right" data-size="16"></span></a>
+                </div>
+            </div>
+        </div>
+
+        <figure class="hero__media" data-reveal>
+            <div class="hero__media-frame">
+                <div class="hero-ledger" aria-hidden="true">
+                    <p class="hero-ledger__month">Un mes cualquiera</p>
+                    <p class="hero-ledger__balance">+1.599,<small>60 €</small></p>
+                    <p class="hero-ledger__caption">Ahorro del mes</p>
+                    <ul class="hero-ledger__rows">
+                        <li><span>Nómina</span><strong class="is-in">+2.150,00</strong></li>
+                        <li><span>Alquiler</span><strong>−720,00</strong></li>
+                        <li><span>Supermercado</span><strong>−214,35</strong></li>
+                        <li><span>Factura cliente #014</span><strong class="is-in">+480,00</strong></li>
+                        <li><span>Luz y agua</span><strong>−96,05</strong></li>
+                        <li class="is-pending"><span>Seguro coche</span><strong>por pagar</strong></li>
+                    </ul>
+                </div>
+            </div>
+            <figcaption class="hero__caption">
+                <span>Ejemplo de un mes</span>
+                <span>6 movimientos</span>
+            </figcaption>
+            <div class="hero__sticker" aria-hidden="true">
+                <span class="hero__sticker-top">Siempre</span>
+                <strong>0<sup>€</sup></strong>
+                <span class="hero__sticker-bottom">gratis</span>
+            </div>
+        </figure>
+    </div>
+
+    <div class="container hero__foot">
+        <p class="hero__scroll"><span class="hero__scroll-line"></span> Desliza para ver cómo funciona</p>
+        <ul class="hero__assurances">
+            <li><span data-icon="lock" data-size="18"></span> Datos en tu dispositivo</li>
+            <li><span data-icon="download" data-size="18"></span> Exporta a CSV</li>
+            <li><span data-icon="shield" data-size="18"></span> Sin anuncios</li>
+        </ul>
+    </div>
+</section>
+
+<div class="ticker" aria-hidden="true">
+    <div class="ticker__track">
+        <span>Gastos</span><span>✳</span><span>Cobros</span><span>✳</span><span>Al céntimo</span><span>✳</span>
+        <span>Gastos</span><span>✳</span><span>Cobros</span><span>✳</span><span>Al céntimo</span><span>✳</span>
+        <span>Gastos</span><span>✳</span><span>Cobros</span><span>✳</span><span>Al céntimo</span><span>✳</span>
+        <span>Gastos</span><span>✳</span><span>Cobros</span><span>✳</span><span>Al céntimo</span><span>✳</span>
+    </div>
+</div>
+
+<section class="section categories" id="funciones" aria-labelledby="features-title">
+    <div class="container">
+        <div class="categories__head">
+            <h2 class="section-title section-title--sm" id="features-title">Todo lo que<br><em>necesitas. Nada más.</em></h2>
+            <p class="eyebrow">01 — Funciones</p>
+        </div>
+        <ul class="category-list">
+            <li>
+                <a href="app.html#/nuevo" class="category-row" data-reveal>
+                    <span class="category-row__index">01</span>
+                    <span class="category-row__name">Gastos y cobros</span>
+                    <span class="category-row__desc">Apunta importe, fecha, categoría y contraparte. Edita, duplica o borra cuando quieras.</span>
+                    <span class="category-row__count">En segundos</span>
+                    <span class="category-row__arrow"><span data-icon="arrow-up-right" data-size="24"></span></span>
+                </a>
+            </li>
+            <li>
+                <a href="app.html#/movimientos?estado=pendiente" class="category-row" data-reveal>
+                    <span class="category-row__index">02</span>
+                    <span class="category-row__name">Pendientes</span>
+                    <span class="category-row__desc">Marca lo que aún no has cobrado o pagado y ve primero lo vencido. Un clic para darlo por liquidado.</span>
+                    <span class="category-row__count">Sin olvidos</span>
+                    <span class="category-row__arrow"><span data-icon="arrow-up-right" data-size="24"></span></span>
+                </a>
+            </li>
+            <li>
+                <a href="app.html" class="category-row" data-reveal>
+                    <span class="category-row__index">03</span>
+                    <span class="category-row__name">Resumen mensual</span>
+                    <span class="category-row__desc">Cobrado, pagado y ahorro del mes, comparado con el anterior, más la evolución de seis meses.</span>
+                    <span class="category-row__count">De un vistazo</span>
+                    <span class="category-row__arrow"><span data-icon="arrow-up-right" data-size="24"></span></span>
+                </a>
+            </li>
+            <li>
+                <a href="app.html#/categorias" class="category-row" data-reveal>
+                    <span class="category-row__index">04</span>
+                    <span class="category-row__name">Categorías y presupuestos</span>
+                    <span class="category-row__desc">Tus propias categorías con color y un tope mensual para saber cuándo frenar.</span>
+                    <span class="category-row__count">A tu medida</span>
+                    <span class="category-row__arrow"><span data-icon="arrow-up-right" data-size="24"></span></span>
+                </a>
+            </li>
+            <li>
+                <a href="app.html#/ajustes" class="category-row" data-reveal>
+                    <span class="category-row__index">05</span>
+                    <span class="category-row__name">Copias y exportación</span>
+                    <span class="category-row__desc">Descarga tus movimientos en CSV para Excel, o guarda una copia completa y llévala a otro dispositivo.</span>
+                    <span class="category-row__count">Tus datos</span>
+                    <span class="category-row__arrow"><span data-icon="arrow-up-right" data-size="24"></span></span>
+                </a>
+            </li>
+        </ul>
+    </div>
+</section>
+
+<section class="section concept" aria-labelledby="concept-title">
+    <div class="container">
+        <div class="concept__grid">
+            <div class="concept__claim" data-reveal>
+                <p class="eyebrow eyebrow--light">02 — La idea</p>
+                <h2 id="concept-title">Menos pantallas.<br><em>Más claridad.</em></h2>
+                <p class="concept__intro">No necesitas una app que lea tu banco ni gráficos para todo. Necesitas saber cuánto entra, cuánto sale y qué queda pendiente. Eso, bien hecho, es lo que hacemos.</p>
+                <a class="link-arrow link-arrow--light" href="app.html">Empezar ahora <span data-icon="arrow-up-right" data-size="16"></span></a>
+            </div>
+
+            <figure class="concept__image" data-reveal>
+                <img src="assets/img/concepto.jpg" alt="Bodegón de objetos cotidianos sobre una mesa clara" width="800" height="1100" loading="lazy" decoding="async">
+                <figcaption>Una mesa, tres cosas, cero ruido.</figcaption>
+            </figure>
+
+            <div class="concept__stats" data-reveal>
+                <div class="stat">
+                    <strong>02</strong>
+                    <span>Tipos de movimiento: gasto o cobro</span>
+                </div>
+                <div class="stat">
+                    <strong>13</strong>
+                    <span>Categorías listas para empezar</span>
+                </div>
+                <div class="stat">
+                    <strong>00</strong>
+                    <span>Servidores que vean tus datos</span>
+                </div>
+            </div>
+
+            <div class="concept__note" data-reveal>
+                <p>«Lo que no se apunta, no se ve. Y lo que no se ve, se escapa.»</p>
+                <span>El criterio alcéntimo</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section process" id="como-funciona" aria-labelledby="process-title">
+    <div class="container">
+        <p class="eyebrow">03 — Cómo funciona</p>
+        <h2 class="section-title section-title--sm" id="process-title">Fácil por<br><em>fuera. Exacto por dentro.</em></h2>
+        <ol class="process__steps">
+            <li data-reveal>
+                <span class="process__number">01</span>
+                <h3>Abre la app</h3>
+                <p>Sin registro. Empiezas con categorías habituales que puedes cambiar cuando quieras.</p>
+            </li>
+            <li data-reveal>
+                <span class="process__number">02</span>
+                <h3>Apunta movimientos</h3>
+                <p>Cada gasto o cobro, pagado o pendiente. Los recibos fijos se repiten al mes siguiente con un clic.</p>
+            </li>
+            <li data-reveal>
+                <span class="process__number">03</span>
+                <h3>Decide con datos</h3>
+                <p>Mira el resumen del mes, lo que tienes por cobrar y en qué categorías se va de más.</p>
+            </li>
+        </ol>
+    </div>
+</section>
+
+<section class="section faq" id="preguntas" aria-labelledby="faq-title">
+    <div class="container faq__grid">
+        <div>
+            <p class="eyebrow">04 — Preguntas</p>
+            <h2 class="section-title section-title--sm" id="faq-title">Lo que suele<br><em>preguntarse.</em></h2>
+        </div>
+        <div class="faq__list">
+            <details>
+                <summary>¿Dónde se guardan mis datos? <span data-icon="plus" data-size="18"></span></summary>
+                <p>En tu navegador, en este dispositivo. No se envían a ningún servidor. Si borras los datos del navegador o cambias de dispositivo, usa la copia de seguridad de «Ajustes» para llevártelos.</p>
+            </details>
+            <details>
+                <summary>¿Tengo que conectar mi cuenta bancaria? <span data-icon="plus" data-size="18"></span></summary>
+                <p>No. Tú apuntas los movimientos, así controlas exactamente qué datos guardas.</p>
+            </details>
+            <details>
+                <summary>¿Qué diferencia hay entre «pendiente» y «pagado»? <span data-icon="plus" data-size="18"></span></summary>
+                <p>Un gasto pendiente es algo que aún debes pagar; un cobro pendiente, algo que te deben. Solo lo liquidado cuenta para tu saldo, y lo pendiente aparece como previsión.</p>
+            </details>
+            <details>
+                <summary>¿Sirve para autónomos? <span data-icon="plus" data-size="18"></span></summary>
+                <p>Para llevar el control de facturas cobradas y por cobrar, sí. No sustituye a un programa de facturación ni presenta impuestos.</p>
+            </details>
+        </div>
+    </div>
+</section>
+
+<section class="newsletter-band" aria-labelledby="cta-title">
+    <div class="container newsletter-band__inner">
+        <div>
+            <p class="eyebrow">Empieza hoy</p>
+            <h2 id="cta-title">Tu primer mes,<br><em>en orden.</em></h2>
+        </div>
+        <div class="newsletter-band__form">
+            <p>No hace falta crear cuenta. Apuntar el primer gasto lleva diez segundos.</p>
+            <a class="btn btn--ink" href="app.html">Abrir la app <span data-icon="arrow-right" data-size="18"></span></a>
+            <p class="newsletter-band__small">Gratis y sin anuncios. <a href="privacidad.html">Privacidad</a>.</p>
+        </div>
+    </div>
+</section>
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <div class="site-footer__top">
+            <div class="site-footer__brand">
+                <p class="site-footer__statement">Menos sustos.<br><em>Más claridad.</em></p>
+            </div>
+            <div class="site-footer__cols">
+                <div class="footer-col">
+                    <h2 class="footer-col__title">Producto</h2>
+                    <ul>
+                        <li><a href="#funciones">Funciones</a></li>
+                        <li><a href="#como-funciona">Cómo funciona</a></li>
+                        <li><a href="#preguntas">Preguntas frecuentes</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h2 class="footer-col__title">La app</h2>
+                    <ul>
+                        <li><a href="app.html">Resumen</a></li>
+                        <li><a href="app.html#/movimientos">Movimientos</a></li>
+                        <li><a href="app.html#/ajustes">Copias de seguridad</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h2 class="footer-col__title">Legal</h2>
+                    <ul>
+                        <li><a href="aviso-legal.html">Aviso legal</a></li>
+                        <li><a href="privacidad.html">Privacidad y cookies</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col footer-col--newsletter">
+                    <h2 class="footer-col__title">Empieza hoy</h2>
+                    <p>Apunta tu primer gasto en menos de un minuto. Sin registro, sin bancos conectados.</p>
+                    <a class="btn btn--outline btn--small" href="app.html">Abrir la app <span data-icon="arrow-right" data-size="16"></span></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="site-footer__wordmark" aria-hidden="true">al céntimo<span>€</span></div>
+
+        <div class="site-footer__bottom">
+            <p>© <span data-year>2026</span> alcéntimo · Tus datos son tuyos</p>
+            <p class="site-footer__trust">
+                <span><span data-icon="lock" data-size="16"></span> En tu dispositivo</span>
+                <span><span data-icon="download" data-size="16"></span> Exportación CSV</span>
+                <span><span data-icon="shield" data-size="16"></span> Sin anuncios</span>
+            </p>
+        </div>
+    </div>
+</footer>
+
+<div class="cookie-banner" id="cookie-banner" hidden>
+    <p>No usamos cookies. Solo guardamos en tu navegador tus movimientos y tu tema. <a href="privacidad.html">Más información</a>.</p>
+    <button type="button" class="btn btn--small btn--ink" data-cookie-accept>Entendido</button>
+</div>
+
+<div class="mobile-menu" id="mobile-menu" hidden>
+    <div class="mobile-menu__head">
+        <span class="eyebrow">Menú</span>
+        <button type="button" class="icon-btn" data-menu-close aria-label="Cerrar menú"><span data-icon="close" data-size="24"></span></button>
+    </div>
+    <nav class="mobile-menu__nav" aria-label="Navegación móvil">
+        <a href="#funciones">Funciones</a>
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="app.html">Abrir la app</a>
+    </nav>
+    <div class="mobile-menu__foot">
+        <a href="app.html#/nuevo">Apuntar un movimiento</a>
+        <a href="privacidad.html">Privacidad</a>
+    </div>
+</div>
+
+<script src="assets/js/app.js" defer></script>
+</body>
+</html>
