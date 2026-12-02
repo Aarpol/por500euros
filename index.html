@@ -3,374 +3,333 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>alcéntimo — Tus gastos y cobros, al céntimo</title>
-    <meta name="description" content="Apunta gastos y cobros en segundos, controla lo que tienes pendiente y mira a dónde va tu dinero cada mes. Gratis, sin registro y sin conectar tu banco.">
-    <meta name="theme-color" content="#F2EFE8" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#12110E" media="(prefers-color-scheme: dark)">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="alcéntimo">
-    <meta property="og:locale" content="es_ES">
-    <meta property="og:title" content="alcéntimo — Tus gastos y cobros, al céntimo">
-    <meta property="og:description" content="Gastos, cobros y pendientes en orden. Gratis, sin registro y sin conectar tu banco.">
+    <title>alcéntimo · gestor de finanzas</title>
+    <meta name="description" content="Gestor de finanzas personales: ingresos, gastos, presupuestos y pendientes. Los datos se guardan solo en tu navegador.">
+    <meta name="theme-color" content="#f3f0e9">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="assets/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/css/app.css">
     <script>
-        try {
-            var saved = localStorage.getItem('alcentimo-theme');
-            document.documentElement.dataset.theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-            document.documentElement.classList.add('js');
-        } catch (e) {}
+        (function () {
+            try {
+                var t = localStorage.getItem('alcentimo:theme');
+                if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                document.documentElement.dataset.theme = t;
+            } catch (e) {}
+        })();
     </script>
 </head>
-<body class="home">
-<a class="skip-link" href="#main">Saltar al contenido</a>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
 
-<div class="announcement" aria-label="Lo esencial">
-    <div class="announcement__track">
-        <span>Gratis y sin anuncios</span><span aria-hidden="true">✳</span>
-        <span>Sin registro ni bancos conectados</span><span aria-hidden="true">✳</span>
-        <span>Tus datos se quedan en tu navegador</span><span aria-hidden="true">✳</span>
-        <span>Gratis y sin anuncios</span><span aria-hidden="true">✳</span>
-        <span>Sin registro ni bancos conectados</span><span aria-hidden="true">✳</span>
-        <span>Tus datos se quedan en tu navegador</span><span aria-hidden="true">✳</span>
-        <span>Gratis y sin anuncios</span><span aria-hidden="true">✳</span>
-        <span>Sin registro ni bancos conectados</span><span aria-hidden="true">✳</span>
-        <span>Tus datos se quedan en tu navegador</span><span aria-hidden="true">✳</span>
-        <span>Gratis y sin anuncios</span><span aria-hidden="true">✳</span>
-        <span>Sin registro ni bancos conectados</span><span aria-hidden="true">✳</span>
-        <span>Tus datos se quedan en tu navegador</span><span aria-hidden="true">✳</span>
-    </div>
-</div>
+<header class="topbar">
+    <a class="brand" href="#/resumen" aria-label="alcéntimo, ir al resumen">
+        <span class="brand-mark" aria-hidden="true">c<i></i></span>
+        <span class="brand-name">al<em>céntimo</em></span>
+    </a>
 
-<header class="site-header" id="site-header">
-    <div class="container site-header__inner">
-        <button type="button" class="icon-btn site-header__menu-btn" data-menu-open aria-label="Abrir menú" aria-controls="mobile-menu" aria-expanded="false">
-            <span data-icon="menu" data-size="24"></span>
+    <nav class="tabs" aria-label="Secciones">
+        <a href="#/resumen" data-route="resumen">Resumen</a>
+        <a href="#/movimientos" data-route="movimientos">Movimientos</a>
+        <a href="#/categorias" data-route="categorias">Categorías</a>
+        <a href="#/ajustes" data-route="ajustes">Datos</a>
+    </nav>
+
+    <div class="topbar-actions">
+        <button class="icon-btn" type="button" id="themeToggle" aria-label="Cambiar tema claro u oscuro">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
         </button>
-
-        <a class="brand" href="./" aria-label="alcéntimo, inicio">
-            <span class="brand__word">al<span class="brand__num">céntimo</span><span class="brand__euro">€</span></span>
-            <span class="brand__tag">tus gastos y cobros, en orden</span>
-        </a>
-
-        <nav class="site-nav" aria-label="Navegación principal">
-            <a href="#funciones">Funciones</a>
-            <a href="#como-funciona">Cómo funciona</a>
-            <a href="#preguntas">Preguntas</a>
-        </nav>
-
-        <div class="site-header__actions">
-            <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Cambiar tema claro u oscuro">
-                <span class="theme-toggle__sun"><span data-icon="sun" data-size="21"></span></span>
-                <span class="theme-toggle__moon"><span data-icon="moon" data-size="21"></span></span>
-            </button>
-            <a class="cart-trigger" href="app.html">
-                <span class="cart-trigger__label">Abrir la app</span>
-                <span class="cart-trigger__count"><span data-icon="arrow-right" data-size="14"></span></span>
-            </a>
-        </div>
+        <button class="btn btn-accent" type="button" data-action="new-tx">
+            <span aria-hidden="true">+</span> Movimiento
+        </button>
     </div>
 </header>
 
-<main id="main" class="site-main">
-<section class="hero">
-    <div class="container hero__inner">
-        <div class="hero__copy">
-            <p class="eyebrow" data-reveal>Finanzas personales — sin complicaciones</p>
-            <h1 class="hero__title">
-                <span class="hero__line" data-reveal>Tu dinero,</span>
-                <span class="hero__line" data-reveal>en orden y</span>
-                <span class="hero__line hero__line--last" data-reveal><em>al céntimo</em><span class="hero__dot">.</span></span>
-            </h1>
-            <div class="hero__bottom">
-                <p class="hero__lede" data-reveal>Apunta cada gasto y cada cobro en segundos. Sabe qué te deben, qué debes y a dónde se va tu dinero cada mes. Sin registro, sin conectar el banco, sin anuncios.</p>
-                <div class="hero__actions" data-reveal>
-                    <a class="btn btn--ink" href="app.html">Empezar ahora <span data-icon="arrow-right" data-size="18"></span></a>
-                    <a class="link-arrow" href="#como-funciona">Cómo funciona <span data-icon="arrow-up-right" data-size="16"></span></a>
+<main id="main" class="main" tabindex="-1">
+    <!-- ================= RESUMEN ================= -->
+    <section class="view" data-view="resumen" aria-labelledby="t-resumen">
+        <div class="view-head">
+            <div>
+                <p class="eyebrow">Resumen mensual</p>
+                <h1 id="t-resumen" class="title"><span data-bind="monthLabel">—</span></h1>
+            </div>
+            <div class="month-nav" role="group" aria-label="Cambiar mes">
+                <button class="icon-btn" type="button" data-action="month-prev" aria-label="Mes anterior">‹</button>
+                <button class="btn btn-ghost btn-sm" type="button" data-action="month-today">Hoy</button>
+                <button class="icon-btn" type="button" data-action="month-next" aria-label="Mes siguiente">›</button>
+            </div>
+        </div>
+
+        <div class="empty-hero" data-bind="emptyHero" hidden>
+            <h2>Empieza a llevar tus cuentas</h2>
+            <p>Apunta tu primer gasto o ingreso, o carga unos datos de ejemplo para ver cómo funciona. Todo se guarda en este navegador.</p>
+            <div class="row">
+                <button class="btn btn-accent" type="button" data-action="new-tx">Añadir movimiento</button>
+                <button class="btn btn-ghost" type="button" data-action="load-sample">Cargar datos de ejemplo</button>
+            </div>
+        </div>
+
+        <div class="kpis" data-bind="kpis"></div>
+
+        <div class="grid-2">
+            <article class="card">
+                <header class="card-head">
+                    <h2>Últimos seis meses</h2>
+                    <div class="legend" aria-hidden="true">
+                        <span><i class="sw sw-in"></i>Ingresos</span>
+                        <span><i class="sw sw-out"></i>Gastos</span>
+                    </div>
+                </header>
+                <div class="chart" data-bind="chart"></div>
+                <details class="table-view">
+                    <summary>Ver como tabla</summary>
+                    <div data-bind="chartTable"></div>
+                </details>
+            </article>
+
+            <article class="card">
+                <header class="card-head">
+                    <h2>Gasto por categoría</h2>
+                    <a class="link" href="#/categorias">Presupuestos</a>
+                </header>
+                <div data-bind="byCategory"></div>
+            </article>
+        </div>
+
+        <article class="card">
+            <header class="card-head">
+                <h2>Movimientos del mes</h2>
+                <a class="link" href="#/movimientos">Ver todos</a>
+            </header>
+            <div data-bind="recent"></div>
+        </article>
+    </section>
+
+    <!-- ================= MOVIMIENTOS ================= -->
+    <section class="view" data-view="movimientos" aria-labelledby="t-mov" hidden>
+        <div class="view-head">
+            <div>
+                <p class="eyebrow">Historial</p>
+                <h1 id="t-mov" class="title">Movimientos</h1>
+            </div>
+            <div class="row">
+                <button class="btn btn-ghost btn-sm" type="button" data-action="export-csv">Exportar CSV</button>
+            </div>
+        </div>
+
+        <form class="filters" id="filters" role="search" aria-label="Filtrar movimientos">
+            <label class="field field-grow">
+                <span>Buscar</span>
+                <input type="search" name="q" placeholder="Concepto, contraparte o nota">
+            </label>
+            <label class="field">
+                <span>Mes</span>
+                <input type="month" name="month">
+            </label>
+            <label class="field">
+                <span>Tipo</span>
+                <select name="type">
+                    <option value="">Todos</option>
+                    <option value="expense">Gastos</option>
+                    <option value="income">Ingresos</option>
+                </select>
+            </label>
+            <label class="field">
+                <span>Estado</span>
+                <select name="status">
+                    <option value="">Todos</option>
+                    <option value="paid">Liquidado</option>
+                    <option value="pending">Pendiente</option>
+                    <option value="overdue">Vencido</option>
+                </select>
+            </label>
+            <label class="field">
+                <span>Categoría</span>
+                <select name="category"></select>
+            </label>
+            <button class="btn btn-ghost btn-sm" type="reset">Limpiar</button>
+        </form>
+
+        <div class="totals" data-bind="filterTotals" aria-live="polite"></div>
+        <div class="card card-flush" data-bind="txList"></div>
+        <div class="pager" data-bind="pager"></div>
+    </section>
+
+    <!-- ================= CATEGORÍAS ================= -->
+    <section class="view" data-view="categorias" aria-labelledby="t-cat" hidden>
+        <div class="view-head">
+            <div>
+                <p class="eyebrow">Organización</p>
+                <h1 id="t-cat" class="title">Categorías y presupuestos</h1>
+            </div>
+            <button class="btn btn-ghost btn-sm" type="button" data-action="new-cat">+ Nueva categoría</button>
+        </div>
+        <div class="grid-2">
+            <article class="card">
+                <header class="card-head"><h2>De gasto</h2></header>
+                <div data-bind="catExpense"></div>
+            </article>
+            <article class="card">
+                <header class="card-head"><h2>De ingreso</h2></header>
+                <div data-bind="catIncome"></div>
+            </article>
+        </div>
+    </section>
+
+    <!-- ================= DATOS ================= -->
+    <section class="view" data-view="ajustes" aria-labelledby="t-aj" hidden>
+        <div class="view-head">
+            <div>
+                <p class="eyebrow">Tus datos</p>
+                <h1 id="t-aj" class="title">Copias y ajustes</h1>
+            </div>
+        </div>
+        <div class="grid-2">
+            <article class="card prose">
+                <h2>Dónde se guarda todo</h2>
+                <p>alcéntimo no tiene servidor: los movimientos se guardan en el almacenamiento local de <strong>este navegador</strong>. Nadie más los ve, pero si borras los datos del navegador o cambias de equipo se pierden.</p>
+                <p>Descarga una copia de vez en cuando y restáurala donde la necesites.</p>
+                <p class="muted" data-bind="storageInfo"></p>
+            </article>
+            <article class="card stack">
+                <h2>Copia de seguridad</h2>
+                <div class="row">
+                    <button class="btn btn-accent" type="button" data-action="export-json">Descargar copia (.json)</button>
+                    <label class="btn btn-ghost file-btn">
+                        Restaurar copia
+                        <input type="file" accept="application/json,.json" data-action="import-json">
+                    </label>
                 </div>
-            </div>
-        </div>
-
-        <figure class="hero__media" data-reveal>
-            <div class="hero__media-frame">
-                <div class="hero-ledger" aria-hidden="true">
-                    <p class="hero-ledger__month">Un mes cualquiera</p>
-                    <p class="hero-ledger__balance">+1.599,<small>60 €</small></p>
-                    <p class="hero-ledger__caption">Ahorro del mes</p>
-                    <ul class="hero-ledger__rows">
-                        <li><span>Nómina</span><strong class="is-in">+2.150,00</strong></li>
-                        <li><span>Alquiler</span><strong>−720,00</strong></li>
-                        <li><span>Supermercado</span><strong>−214,35</strong></li>
-                        <li><span>Factura cliente #014</span><strong class="is-in">+480,00</strong></li>
-                        <li><span>Luz y agua</span><strong>−96,05</strong></li>
-                        <li class="is-pending"><span>Seguro coche</span><strong>por pagar</strong></li>
-                    </ul>
+                <button class="btn btn-ghost" type="button" data-action="export-csv">Exportar movimientos a CSV (Excel)</button>
+                <hr>
+                <label class="field">
+                    <span>Moneda</span>
+                    <select id="currency">
+                        <option value="EUR">Euro (€)</option>
+                        <option value="USD">Dólar estadounidense ($)</option>
+                        <option value="GBP">Libra esterlina (£)</option>
+                        <option value="MXN">Peso mexicano ($)</option>
+                    </select>
+                </label>
+                <hr>
+                <div class="row">
+                    <button class="btn btn-ghost" type="button" data-action="load-sample">Cargar datos de ejemplo</button>
+                    <button class="btn btn-danger" type="button" data-action="reset">Borrar todo</button>
                 </div>
-            </div>
-            <figcaption class="hero__caption">
-                <span>Ejemplo de un mes</span>
-                <span>6 movimientos</span>
-            </figcaption>
-            <div class="hero__sticker" aria-hidden="true">
-                <span class="hero__sticker-top">Siempre</span>
-                <strong>0<sup>€</sup></strong>
-                <span class="hero__sticker-bottom">gratis</span>
-            </div>
-        </figure>
-    </div>
-
-    <div class="container hero__foot">
-        <p class="hero__scroll"><span class="hero__scroll-line"></span> Desliza para ver cómo funciona</p>
-        <ul class="hero__assurances">
-            <li><span data-icon="lock" data-size="18"></span> Datos en tu dispositivo</li>
-            <li><span data-icon="download" data-size="18"></span> Exporta a CSV</li>
-            <li><span data-icon="shield" data-size="18"></span> Sin anuncios</li>
-        </ul>
-    </div>
-</section>
-
-<div class="ticker" aria-hidden="true">
-    <div class="ticker__track">
-        <span>Gastos</span><span>✳</span><span>Cobros</span><span>✳</span><span>Al céntimo</span><span>✳</span>
-        <span>Gastos</span><span>✳</span><span>Cobros</span><span>✳</span><span>Al céntimo</span><span>✳</span>
-        <span>Gastos</span><span>✳</span><span>Cobros</span><span>✳</span><span>Al céntimo</span><span>✳</span>
-        <span>Gastos</span><span>✳</span><span>Cobros</span><span>✳</span><span>Al céntimo</span><span>✳</span>
-    </div>
-</div>
-
-<section class="section categories" id="funciones" aria-labelledby="features-title">
-    <div class="container">
-        <div class="categories__head">
-            <h2 class="section-title section-title--sm" id="features-title">Todo lo que<br><em>necesitas. Nada más.</em></h2>
-            <p class="eyebrow">01 — Funciones</p>
+            </article>
         </div>
-        <ul class="category-list">
-            <li>
-                <a href="app.html#/nuevo" class="category-row" data-reveal>
-                    <span class="category-row__index">01</span>
-                    <span class="category-row__name">Gastos y cobros</span>
-                    <span class="category-row__desc">Apunta importe, fecha, categoría y contraparte. Edita, duplica o borra cuando quieras.</span>
-                    <span class="category-row__count">En segundos</span>
-                    <span class="category-row__arrow"><span data-icon="arrow-up-right" data-size="24"></span></span>
-                </a>
-            </li>
-            <li>
-                <a href="app.html#/movimientos?estado=pendiente" class="category-row" data-reveal>
-                    <span class="category-row__index">02</span>
-                    <span class="category-row__name">Pendientes</span>
-                    <span class="category-row__desc">Marca lo que aún no has cobrado o pagado y ve primero lo vencido. Un clic para darlo por liquidado.</span>
-                    <span class="category-row__count">Sin olvidos</span>
-                    <span class="category-row__arrow"><span data-icon="arrow-up-right" data-size="24"></span></span>
-                </a>
-            </li>
-            <li>
-                <a href="app.html" class="category-row" data-reveal>
-                    <span class="category-row__index">03</span>
-                    <span class="category-row__name">Resumen mensual</span>
-                    <span class="category-row__desc">Cobrado, pagado y ahorro del mes, comparado con el anterior, más la evolución de seis meses.</span>
-                    <span class="category-row__count">De un vistazo</span>
-                    <span class="category-row__arrow"><span data-icon="arrow-up-right" data-size="24"></span></span>
-                </a>
-            </li>
-            <li>
-                <a href="app.html#/categorias" class="category-row" data-reveal>
-                    <span class="category-row__index">04</span>
-                    <span class="category-row__name">Categorías y presupuestos</span>
-                    <span class="category-row__desc">Tus propias categorías con color y un tope mensual para saber cuándo frenar.</span>
-                    <span class="category-row__count">A tu medida</span>
-                    <span class="category-row__arrow"><span data-icon="arrow-up-right" data-size="24"></span></span>
-                </a>
-            </li>
-            <li>
-                <a href="app.html#/ajustes" class="category-row" data-reveal>
-                    <span class="category-row__index">05</span>
-                    <span class="category-row__name">Copias y exportación</span>
-                    <span class="category-row__desc">Descarga tus movimientos en CSV para Excel, o guarda una copia completa y llévala a otro dispositivo.</span>
-                    <span class="category-row__count">Tus datos</span>
-                    <span class="category-row__arrow"><span data-icon="arrow-up-right" data-size="24"></span></span>
-                </a>
-            </li>
-        </ul>
-    </div>
-</section>
-
-<section class="section concept" aria-labelledby="concept-title">
-    <div class="container">
-        <div class="concept__grid">
-            <div class="concept__claim" data-reveal>
-                <p class="eyebrow eyebrow--light">02 — La idea</p>
-                <h2 id="concept-title">Menos pantallas.<br><em>Más claridad.</em></h2>
-                <p class="concept__intro">No necesitas una app que lea tu banco ni gráficos para todo. Necesitas saber cuánto entra, cuánto sale y qué queda pendiente. Eso, bien hecho, es lo que hacemos.</p>
-                <a class="link-arrow link-arrow--light" href="app.html">Empezar ahora <span data-icon="arrow-up-right" data-size="16"></span></a>
-            </div>
-
-            <figure class="concept__image" data-reveal>
-                <img src="assets/img/concepto.jpg" alt="Bodegón de objetos cotidianos sobre una mesa clara" width="800" height="1100" loading="lazy" decoding="async">
-                <figcaption>Una mesa, tres cosas, cero ruido.</figcaption>
-            </figure>
-
-            <div class="concept__stats" data-reveal>
-                <div class="stat">
-                    <strong>02</strong>
-                    <span>Tipos de movimiento: gasto o cobro</span>
-                </div>
-                <div class="stat">
-                    <strong>13</strong>
-                    <span>Categorías listas para empezar</span>
-                </div>
-                <div class="stat">
-                    <strong>00</strong>
-                    <span>Servidores que vean tus datos</span>
-                </div>
-            </div>
-
-            <div class="concept__note" data-reveal>
-                <p>«Lo que no se apunta, no se ve. Y lo que no se ve, se escapa.»</p>
-                <span>El criterio alcéntimo</span>
-            </div>
-        </div>
-    </div>
-</section>
-
-<section class="section process" id="como-funciona" aria-labelledby="process-title">
-    <div class="container">
-        <p class="eyebrow">03 — Cómo funciona</p>
-        <h2 class="section-title section-title--sm" id="process-title">Fácil por<br><em>fuera. Exacto por dentro.</em></h2>
-        <ol class="process__steps">
-            <li data-reveal>
-                <span class="process__number">01</span>
-                <h3>Abre la app</h3>
-                <p>Sin registro. Empiezas con categorías habituales que puedes cambiar cuando quieras.</p>
-            </li>
-            <li data-reveal>
-                <span class="process__number">02</span>
-                <h3>Apunta movimientos</h3>
-                <p>Cada gasto o cobro, pagado o pendiente. Los recibos fijos se repiten al mes siguiente con un clic.</p>
-            </li>
-            <li data-reveal>
-                <span class="process__number">03</span>
-                <h3>Decide con datos</h3>
-                <p>Mira el resumen del mes, lo que tienes por cobrar y en qué categorías se va de más.</p>
-            </li>
-        </ol>
-    </div>
-</section>
-
-<section class="section faq" id="preguntas" aria-labelledby="faq-title">
-    <div class="container faq__grid">
-        <div>
-            <p class="eyebrow">04 — Preguntas</p>
-            <h2 class="section-title section-title--sm" id="faq-title">Lo que suele<br><em>preguntarse.</em></h2>
-        </div>
-        <div class="faq__list">
-            <details>
-                <summary>¿Dónde se guardan mis datos? <span data-icon="plus" data-size="18"></span></summary>
-                <p>En tu navegador, en este dispositivo. No se envían a ningún servidor. Si borras los datos del navegador o cambias de dispositivo, usa la copia de seguridad de «Ajustes» para llevártelos.</p>
-            </details>
-            <details>
-                <summary>¿Tengo que conectar mi cuenta bancaria? <span data-icon="plus" data-size="18"></span></summary>
-                <p>No. Tú apuntas los movimientos, así controlas exactamente qué datos guardas.</p>
-            </details>
-            <details>
-                <summary>¿Qué diferencia hay entre «pendiente» y «pagado»? <span data-icon="plus" data-size="18"></span></summary>
-                <p>Un gasto pendiente es algo que aún debes pagar; un cobro pendiente, algo que te deben. Solo lo liquidado cuenta para tu saldo, y lo pendiente aparece como previsión.</p>
-            </details>
-            <details>
-                <summary>¿Sirve para autónomos? <span data-icon="plus" data-size="18"></span></summary>
-                <p>Para llevar el control de facturas cobradas y por cobrar, sí. No sustituye a un programa de facturación ni presenta impuestos.</p>
-            </details>
-        </div>
-    </div>
-</section>
-
-<section class="newsletter-band" aria-labelledby="cta-title">
-    <div class="container newsletter-band__inner">
-        <div>
-            <p class="eyebrow">Empieza hoy</p>
-            <h2 id="cta-title">Tu primer mes,<br><em>en orden.</em></h2>
-        </div>
-        <div class="newsletter-band__form">
-            <p>No hace falta crear cuenta. Apuntar el primer gasto lleva diez segundos.</p>
-            <a class="btn btn--ink" href="app.html">Abrir la app <span data-icon="arrow-right" data-size="18"></span></a>
-            <p class="newsletter-band__small">Gratis y sin anuncios. <a href="privacidad.html">Privacidad</a>.</p>
-        </div>
-    </div>
-</section>
+    </section>
 </main>
 
-<footer class="site-footer">
-    <div class="container">
-        <div class="site-footer__top">
-            <div class="site-footer__brand">
-                <p class="site-footer__statement">Menos sustos.<br><em>Más claridad.</em></p>
-            </div>
-            <div class="site-footer__cols">
-                <div class="footer-col">
-                    <h2 class="footer-col__title">Producto</h2>
-                    <ul>
-                        <li><a href="#funciones">Funciones</a></li>
-                        <li><a href="#como-funciona">Cómo funciona</a></li>
-                        <li><a href="#preguntas">Preguntas frecuentes</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h2 class="footer-col__title">La app</h2>
-                    <ul>
-                        <li><a href="app.html">Resumen</a></li>
-                        <li><a href="app.html#/movimientos">Movimientos</a></li>
-                        <li><a href="app.html#/ajustes">Copias de seguridad</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h2 class="footer-col__title">Legal</h2>
-                    <ul>
-                        <li><a href="aviso-legal.html">Aviso legal</a></li>
-                        <li><a href="privacidad.html">Privacidad y cookies</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col footer-col--newsletter">
-                    <h2 class="footer-col__title">Empieza hoy</h2>
-                    <p>Apunta tu primer gasto en menos de un minuto. Sin registro, sin bancos conectados.</p>
-                    <a class="btn btn--outline btn--small" href="app.html">Abrir la app <span data-icon="arrow-right" data-size="16"></span></a>
-                </div>
-            </div>
+<!-- ================= DIÁLOGO: MOVIMIENTO ================= -->
+<dialog class="modal" id="txDialog" aria-labelledby="txTitle">
+    <form method="dialog" id="txForm" class="modal-body" novalidate>
+        <header class="modal-head">
+            <h2 id="txTitle">Nuevo movimiento</h2>
+            <button class="icon-btn" value="cancel" formnovalidate aria-label="Cerrar">×</button>
+        </header>
+
+        <fieldset class="seg" aria-label="Tipo de movimiento">
+            <label><input type="radio" name="type" value="expense" checked><span>Gasto</span></label>
+            <label><input type="radio" name="type" value="income"><span>Ingreso</span></label>
+        </fieldset>
+
+        <div class="form-grid">
+            <label class="field field-amount">
+                <span>Importe</span>
+                <input name="amount" inputmode="decimal" autocomplete="off" placeholder="0,00" required>
+                <small class="err" data-err="amount"></small>
+            </label>
+            <label class="field">
+                <span>Fecha</span>
+                <input type="date" name="date" required>
+            </label>
+            <label class="field field-full">
+                <span>Concepto</span>
+                <input name="concept" maxlength="120" placeholder="Ej.: compra semanal" required>
+                <small class="err" data-err="concept"></small>
+            </label>
+            <label class="field">
+                <span>Categoría</span>
+                <select name="categoryId"></select>
+            </label>
+            <label class="field">
+                <span>Contraparte</span>
+                <input name="party" maxlength="80" placeholder="Tienda, cliente…" list="partyList">
+                <datalist id="partyList"></datalist>
+            </label>
+            <label class="field">
+                <span>Método</span>
+                <select name="method">
+                    <option value="card">Tarjeta</option>
+                    <option value="transfer">Transferencia</option>
+                    <option value="cash">Efectivo</option>
+                    <option value="direct">Domiciliación</option>
+                    <option value="other">Otro</option>
+                </select>
+            </label>
+            <label class="field">
+                <span>Estado</span>
+                <select name="status">
+                    <option value="paid">Liquidado</option>
+                    <option value="pending">Pendiente</option>
+                </select>
+            </label>
+            <label class="field" data-show="pending">
+                <span>Vence el</span>
+                <input type="date" name="due">
+            </label>
+            <label class="field field-full">
+                <span>Notas</span>
+                <textarea name="notes" rows="2" maxlength="500"></textarea>
+            </label>
         </div>
 
-        <div class="site-footer__wordmark" aria-hidden="true">al céntimo<span>€</span></div>
+        <footer class="modal-foot">
+            <button class="btn btn-danger btn-sm" type="button" data-action="delete-tx" hidden>Borrar</button>
+            <span class="spacer"></span>
+            <button class="btn btn-ghost" value="cancel" formnovalidate>Cancelar</button>
+            <button class="btn btn-accent" value="save" type="submit">Guardar</button>
+        </footer>
+    </form>
+</dialog>
 
-        <div class="site-footer__bottom">
-            <p>© <span data-year>2026</span> alcéntimo · Tus datos son tuyos</p>
-            <p class="site-footer__trust">
-                <span><span data-icon="lock" data-size="16"></span> En tu dispositivo</span>
-                <span><span data-icon="download" data-size="16"></span> Exportación CSV</span>
-                <span><span data-icon="shield" data-size="16"></span> Sin anuncios</span>
-            </p>
-        </div>
-    </div>
-</footer>
+<!-- ================= DIÁLOGO: CATEGORÍA ================= -->
+<dialog class="modal modal-sm" id="catDialog" aria-labelledby="catTitle">
+    <form method="dialog" id="catForm" class="modal-body" novalidate>
+        <header class="modal-head">
+            <h2 id="catTitle">Nueva categoría</h2>
+            <button class="icon-btn" value="cancel" formnovalidate aria-label="Cerrar">×</button>
+        </header>
+        <fieldset class="seg" aria-label="Tipo de categoría">
+            <label><input type="radio" name="type" value="expense" checked><span>Gasto</span></label>
+            <label><input type="radio" name="type" value="income"><span>Ingreso</span></label>
+        </fieldset>
+        <label class="field">
+            <span>Nombre</span>
+            <input name="name" maxlength="40" required>
+            <small class="err" data-err="name"></small>
+        </label>
+        <fieldset class="field">
+            <legend>Color</legend>
+            <div class="swatches" data-bind="swatches"></div>
+        </fieldset>
+        <label class="field" data-show="expense">
+            <span>Presupuesto mensual (opcional)</span>
+            <input name="budget" inputmode="decimal" placeholder="Sin límite">
+            <small class="err" data-err="budget"></small>
+        </label>
+        <footer class="modal-foot">
+            <button class="btn btn-danger btn-sm" type="button" data-action="delete-cat" hidden>Borrar</button>
+            <span class="spacer"></span>
+            <button class="btn btn-ghost" value="cancel" formnovalidate>Cancelar</button>
+            <button class="btn btn-accent" value="save" type="submit">Guardar</button>
+        </footer>
+    </form>
+</dialog>
 
-<div class="cookie-banner" id="cookie-banner" hidden>
-    <p>No usamos cookies. Solo guardamos en tu navegador tus movimientos y tu tema. <a href="privacidad.html">Más información</a>.</p>
-    <button type="button" class="btn btn--small btn--ink" data-cookie-accept>Entendido</button>
-</div>
-
-<div class="mobile-menu" id="mobile-menu" hidden>
-    <div class="mobile-menu__head">
-        <span class="eyebrow">Menú</span>
-        <button type="button" class="icon-btn" data-menu-close aria-label="Cerrar menú"><span data-icon="close" data-size="24"></span></button>
-    </div>
-    <nav class="mobile-menu__nav" aria-label="Navegación móvil">
-        <a href="#funciones">Funciones</a>
-        <a href="#como-funciona">Cómo funciona</a>
-        <a href="app.html">Abrir la app</a>
-    </nav>
-    <div class="mobile-menu__foot">
-        <a href="app.html#/nuevo">Apuntar un movimiento</a>
-        <a href="privacidad.html">Privacidad</a>
-    </div>
-</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="tooltip" id="tooltip" role="tooltip" hidden></div>
 
 <script src="assets/js/app.js" defer></script>
 </body>
